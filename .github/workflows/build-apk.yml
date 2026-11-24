@@ -15,9 +15,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip & Fix Kotlin Duplicate Classes
+      - name: Unzip Latest ZIP & Fix Kotlin
         run: |
-          unzip -o thabat-android.zip -d build_src
+          ZIP_FILE=$(ls -t *.zip 2>/dev/null | head -n 1)
+          echo "Using ZIP: $ZIP_FILE"
+          unzip -o "$ZIP_FILE" -d build_src
           cat << 'EOF' >> build_src/app/build.gradle
 
           configurations.all {
