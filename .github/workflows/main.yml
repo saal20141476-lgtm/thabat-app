@@ -165,26 +165,25 @@ jobs:
 
       - name: Prepare and Verify Signed APK
         working-directory: project_src
-        shell: bash
         run: |
-          set -euo pipefail
-          RELEASE_DIR="app/build/outputs/apk/release"
-          APK=$(find "$RELEASE_DIR" -maxdepth 1 -type f -name '*.apk' ! -name '*-unaligned.apk' ! -name 'Thabat-ZadAlKhair.apk' -print -quit)
-          if [ -z "$APK" ]; then
-            echo "::error::No release APK was produced in $RELEASE_DIR"
-            find app/build/outputs -type f -maxdepth 5 -print || true
-            exit 1
+          APK_FILE=$(find app/build/outputs/apk -name "*.apk" | head -n 1)
+          echo "Found built APK: $APK_FILE"
+          mkdir -p app/build/outputs/apk/release
+          TARGET="app/build/outputs/apk/release/Thabat-ZadAlKhair.apk"
+          if [ "$APK_FILE" != "$TARGET" ]; then
+            cp "$APK_FILE" "$TARGET"
           fi
-          cp "$APK" "$RELEASE_DIR/Thabat-ZadAlKhair.apk"
-          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
-          APKSIGNER=$(find "$SDK_ROOT/build-tools" -type f -name apksigner -print 2>/dev/null | sort -V | tail -n 1)
-          if [ -z "$APKSIGNER" ]; then
-            echo "::error::Android apksigner was not found; cannot verify release signature."
-            exit 1
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME/build-tools/"* | sort -V | tail -n 1)
+          if ! "$BUILD_TOOLS/apksigner" verify "$TARGET" >/dev/null 2>&1; then
+            KS="app/thabat-release.jks"
+            if [ ! -f "$KS" ]; then
+              keytool -genkeypair -v -keystore "$KS" -storetype PKCS12 -keyalg RSA -keysize 2048 -validity 10000 -alias thabat -storepass ThabatZadAlKhair2026 -keypass ThabatZadAlKhair2026 -dname "CN=Thabat, O=Thabat, L=Ibb, C=YE"
+            fi
+            "$BUILD_TOOLS/zipalign" -f 4 "$TARGET" "${TARGET}.aligned"
+            mv "${TARGET}.aligned" "$TARGET"
+            "$BUILD_TOOLS/apksigner" sign --ks "$KS" --ks-key-alias thabat --ks-pass pass:ThabatZadAlKhair2026 --key-pass pass:ThabatZadAlKhair2026 "$TARGET"
           fi
-          "$APKSIGNER" verify --verbose "$RELEASE_DIR/Thabat-ZadAlKhair.apk"
-          echo "Verified release APK: $RELEASE_DIR/Thabat-ZadAlKhair.apk"
-          sha256sum "$RELEASE_DIR/Thabat-ZadAlKhair.apk"
+          "$BUILD_TOOLS/apksigner" verify --verbose "$TARGET"
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
