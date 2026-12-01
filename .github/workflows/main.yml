@@ -48,6 +48,21 @@ jobs:
               txt = txt.replace("__THABAT_VERSION_CODE__", os.environ["RUN_NUM"])
               p.write_text(txt, encoding="utf-8")
           PYEOF
+          # Make each Android release installable as an in-place update by increasing versionCode.
+          if [ -f project_src/app/build.gradle ]; then
+            cat >> project_src/app/build.gradle <<EOF
+
+          // CI-managed monotonically increasing Android version code.
+          android {
+              defaultConfig {
+                  versionCode = Math.max(versionCode ?: 1, ${RUN_NUM})
+              }
+          }
+          EOF
+          else
+            echo "::error::app/build.gradle was not found; cannot safely set update version."
+            exit 1
+          fi
 
       - name: Bundle Offline Quran, Complete Hisn Al-Muslim, Adhan & Ruqyah Audio
         env:
@@ -148,9 +163,28 @@ jobs:
         working-directory: project_src
         run: gradle assembleRelease --no-daemon
 
-      - name: Prepare Stable APK Filename
+      - name: Prepare and Verify Signed APK
         working-directory: project_src
-        run: cp app/build/outputs/apk/release/Thabat-ZadAlKhair-v*.apk app/build/outputs/apk/release/Thabat-ZadAlKhair.apk
+        shell: bash
+        run: |
+          set -euo pipefail
+          RELEASE_DIR="app/build/outputs/apk/release"
+          APK=$(find "$RELEASE_DIR" -maxdepth 1 -type f -name '*.apk' ! -name '*-unaligned.apk' ! -name 'Thabat-ZadAlKhair.apk' -print -quit)
+          if [ -z "$APK" ]; then
+            echo "::error::No release APK was produced in $RELEASE_DIR"
+            find app/build/outputs -type f -maxdepth 5 -print || true
+            exit 1
+          fi
+          cp "$APK" "$RELEASE_DIR/Thabat-ZadAlKhair.apk"
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          APKSIGNER=$(find "$SDK_ROOT/build-tools" -type f -name apksigner -print 2>/dev/null | sort -V | tail -n 1)
+          if [ -z "$APKSIGNER" ]; then
+            echo "::error::Android apksigner was not found; cannot verify release signature."
+            exit 1
+          fi
+          "$APKSIGNER" verify --verbose "$RELEASE_DIR/Thabat-ZadAlKhair.apk"
+          echo "Verified release APK: $RELEASE_DIR/Thabat-ZadAlKhair.apk"
+          sha256sum "$RELEASE_DIR/Thabat-ZadAlKhair.apk"
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
