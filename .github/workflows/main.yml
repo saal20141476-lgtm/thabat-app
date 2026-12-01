@@ -1,77 +1,187 @@
-Run gradle assembleRelease bundleRelease --no-daemon
+name: Build Thabat Release APK
 
-Welcome to Gradle 8.5!
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      bundle_full_114_audio:
+        description: 'دمج المصحف الصوتي كاملاً (114 سورة) داخل الـ APK بدون نت'
+        required: false
+        default: false
+        type: boolean
 
-Here are the highlights of this release:
- - Support for running on Java 21
- - Faster first use with Kotlin DSL
- - Improved error and warning messages
+permissions:
+  contents: write
 
-For more details see https://docs.gradle.org/8.5/release-notes.html
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
 
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.5/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
-> Task :app:preBuild UP-TO-DATE
-> Task :app:preReleaseBuild UP-TO-DATE
-> Task :app:javaPreCompileRelease
-> Task :app:generateReleaseResValues
-> Task :app:checkReleaseAarMetadata
-> Task :app:mapReleaseSourceSetPaths
-> Task :app:generateReleaseResources
-> Task :app:packageReleaseResources
-> Task :app:mergeReleaseResources
-> Task :app:createReleaseCompatibleScreenManifests
-> Task :app:extractDeepLinksRelease
-> Task :app:parseReleaseLocalResources
-> Task :app:processReleaseMainManifest
-> Task :app:processReleaseManifest
-> Task :app:extractProguardFiles
-> Task :app:mergeReleaseJniLibFolders
-> Task :app:processReleaseManifestForPackage
-> Task :app:processReleaseResources
-> Task :app:mergeReleaseNativeLibs NO-SOURCE
-> Task :app:compileReleaseJavaWithJavac
-> Task :app:generateReleaseLintVitalReportModel
-> Task :app:stripReleaseDebugSymbols NO-SOURCE
-> Task :app:extractReleaseNativeSymbolTables NO-SOURCE
-> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
-> Task :app:checkReleaseDuplicateClasses FAILED
-> Task :app:lintVitalAnalyzeRelease
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-FAILURE: Build failed with an exception.
+      - name: Auto-Select Newest Uploaded ZIP & Extract
+        run: |
+          ZIP_FILE=$(git log --diff-filter=AM --name-only --pretty=format: -- '*.zip' | grep -v '^$' | while read -r f; do [ -f "$f" ] && echo "$f" && break; done)
+          if [ -z "$ZIP_FILE" ]; then
+            ZIP_FILE=$(ls -1t *.zip 2>/dev/null | head -n 1)
+          fi
+          echo "Building from newest ZIP: $ZIP_FILE"
+          unzip -o "$ZIP_FILE" -d project_src
 
-* What went wrong:
-Execution failed for task ':app:checkReleaseDuplicateClasses'.
-> A failure occurred while executing com.android.build.gradle.internal.tasks.CheckDuplicatesRunnable
-   > Duplicate class kotlin.collections.jdk8.CollectionsJDK8Kt found in modules kotlin-stdlib-1.8.22 (org.jetbrains.kotlin:kotlin-stdlib:1.8.22) and kotlin-stdlib-jdk8-1.6.0 (org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.6.0)
-19 actionable tasks: 19 executed
-     Duplicate class kotlin.internal.jdk7.JDK7PlatformImplementations found in modules kotlin-stdlib-1.8.22 (org.jetbrains.kotlin:kotlin-stdlib:1.8.22) and kotlin-stdlib-jdk7-1.6.0 (org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.6.0)
-     Duplicate class kotlin.internal.jdk8.JDK8PlatformImplementations found in modules kotlin-stdlib-1.8.22 (org.jetbrains.kotlin:kotlin-stdlib:1.8.22) and kotlin-stdlib-jdk8-1.6.0 (org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.6.0)
-     Duplicate class kotlin.io.path.ExperimentalPathApi found in modules kotlin-stdlib-1.8.22 (org.jetbrains.kotlin:kotlin-stdlib:1.8.22) and kotlin-stdlib-jdk7-1.6.0 (org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.6.0)
-     Duplicate class kotlin.io.path.PathRelativizer found in modules kotlin-stdlib-1.8.22 (org.jetbrains.kotlin:kotlin-stdlib:1.8.22) and kotlin-stdlib-jdk7-1.6.0 (org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.6.0)
-     Duplicate class kotlin.io.path.PathsKt found in modules kotlin-stdlib-1.8.22 (org.jetbrains.kotlin:kotlin-stdlib:1.8.22) and kotlin-stdlib-jdk7-1.6.0 (org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.6.0)
-     Duplicate class kotlin.io.path.PathsKt__PathReadWriteKt found in modules kotlin-stdlib-1.8.22 (org.jetbrains.kotlin:kotlin-stdlib:1.8.22) and kotlin-stdlib-jdk7-1.6.0 (org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.6.0)
-     Duplicate class kotlin.io.path.PathsKt__PathUtilsKt found in modules kotlin-stdlib-1.8.22 (org.jetbrains.kotlin:kotlin-stdlib:1.8.22) and kotlin-stdlib-jdk7-1.6.0 (org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.6.0)
-     Duplicate class kotlin.jdk7.AutoCloseableKt found in modules kotlin-stdlib-1.8.22 (org.jetbrains.kotlin:kotlin-stdlib:1.8.22) and kotlin-stdlib-jdk7-1.6.0 (org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.6.0)
-     Duplicate class kotlin.jvm.jdk8.JvmRepeatableKt found in modules kotlin-stdlib-1.8.22 (org.jetbrains.kotlin:kotlin-stdlib:1.8.22) and kotlin-stdlib-jdk8-1.6.0 (org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.6.0)
-     Duplicate class kotlin.random.jdk8.PlatformThreadLocalRandom found in modules kotlin-stdlib-1.8.22 (org.jetbrains.kotlin:kotlin-stdlib:1.8.22) and kotlin-stdlib-jdk8-1.6.0 (org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.6.0)
-     Duplicate class kotlin.streams.jdk8.StreamsKt found in modules kotlin-stdlib-1.8.22 (org.jetbrains.kotlin:kotlin-stdlib:1.8.22) and kotlin-stdlib-jdk8-1.6.0 (org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.6.0)
-     Duplicate class kotlin.streams.jdk8.StreamsKt$asSequence$$inlined$Sequence$1 found in modules kotlin-stdlib-1.8.22 (org.jetbrains.kotlin:kotlin-stdlib:1.8.22) and kotlin-stdlib-jdk8-1.6.0 (org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.6.0)
-     Duplicate class kotlin.streams.jdk8.StreamsKt$asSequence$$inlined$Sequence$2 found in modules kotlin-stdlib-1.8.22 (org.jetbrains.kotlin:kotlin-stdlib:1.8.22) and kotlin-stdlib-jdk8-1.6.0 (org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.6.0)
-     Duplicate class kotlin.streams.jdk8.StreamsKt$asSequence$$inlined$Sequence$3 found in modules kotlin-stdlib-1.8.22 (org.jetbrains.kotlin:kotlin-stdlib:1.8.22) and kotlin-stdlib-jdk8-1.6.0 (org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.6.0)
-     Duplicate class kotlin.streams.jdk8.StreamsKt$asSequence$$inlined$Sequence$4 found in modules kotlin-stdlib-1.8.22 (org.jetbrains.kotlin:kotlin-stdlib:1.8.22) and kotlin-stdlib-jdk8-1.6.0 (org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.6.0)
-     Duplicate class kotlin.text.jdk8.RegexExtensionsJDK8Kt found in modules kotlin-stdlib-1.8.22 (org.jetbrains.kotlin:kotlin-stdlib:1.8.22) and kotlin-stdlib-jdk8-1.6.0 (org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.6.0)
-     Duplicate class kotlin.time.jdk8.DurationConversionsJDK8Kt found in modules kotlin-stdlib-1.8.22 (org.jetbrains.kotlin:kotlin-stdlib:1.8.22) and kotlin-stdlib-jdk8-1.6.0 (org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.6.0)
-     
-     Go to the documentation to learn how to <a href="d.android.com/r/tools/classpath-sync-errors">Fix dependency resolution errors</a>.
+      - name: Inject Auto-Update Repo & Build Version
+        env:
+          REPO_NAME: ${{ github.repository }}
+          RUN_NUM: ${{ github.run_number }}
+        run: |
+          python3 - << 'PYEOF'
+          import os
+          from pathlib import Path
+          p = Path("project_src/app/src/main/assets/www/index.html")
+          if p.exists():
+              txt = p.read_text(encoding="utf-8")
+              txt = txt.replace("__THABAT_REPO__", os.environ["REPO_NAME"])
+              txt = txt.replace("__THABAT_VERSION_CODE__", os.environ["RUN_NUM"])
+              p.write_text(txt, encoding="utf-8")
+          PYEOF
 
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights.
-> Get more help at https://help.gradle.org.
+      - name: Bundle Offline Quran, Complete Hisn Al-Muslim, Adhan & Ruqyah Audio
+        env:
+          FULL_AUDIO: ${{ inputs.bundle_full_114_audio || 'false' }}
+        run: |
+          python3 - << 'PYEOF'
+          import json, os, urllib.request
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
 
-BUILD FAILED in 1m 3s
-Error: Process completed with exit code 1.
-0s
+          www = Path("project_src/app/src/main/assets/www")
+          www.mkdir(parents=True, exist_ok=True)
+
+          # 1. Full 604-page offline Quran
+          try:
+              req = urllib.request.Request("https://api.alquran.cloud/v1/quran/quran-uthmani", headers={"User-Agent": "Mozilla/5.0"})
+              with urllib.request.urlopen(req, timeout=45) as resp:
+                  data = json.loads(resp.read().decode("utf-8"))
+              pages = {}
+              for surah in data["data"]["surahs"]:
+                  sname = surah["name"]
+                  for ay in surah["ayahs"]:
+                      pages.setdefault(str(ay["page"]), []).append({
+                          "surah": sname, "num": ay["numberInSurah"], "text": ay["text"]
+                      })
+              (www / "quran-offline.json").write_text(json.dumps(pages, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+          except Exception as e:
+              print("Quran warning:", e)
+
+          # 2. Complete Hisn Al-Muslim offline
+          for hurl in [
+              "https://raw.githubusercontent.com/rn0x/hisn_almuslim_json/main/hisn_almuslim.json",
+              "https://raw.githubusercontent.com/rn0x/Adhkar-json/main/adhkar.json"
+          ]:
+              try:
+                  req = urllib.request.Request(hurl, headers={"User-Agent": "Mozilla/5.0"})
+                  with urllib.request.urlopen(req, timeout=30) as resp:
+                      hraw = resp.read().decode("utf-8")
+                  if len(hraw) > 50000:
+                      (www / "hisn-offline.json").write_text(hraw, encoding="utf-8")
+                      break
+              except Exception:
+                  continue
+
+          # 3. Real Makkah Adhan MP3 into res/raw/adhan.mp3
+          raw_adhan = Path("project_src/app/src/main/res/raw/adhan.mp3")
+          raw_adhan.parent.mkdir(parents=True, exist_ok=True)
+          for aurl in ["https://cdn.aladhan.com/audio/adhans/a1.mp3", "https://www.islamcan.com/audio/adhan/azan1.mp3"]:
+              try:
+                  req = urllib.request.Request(aurl, headers={"User-Agent": "Mozilla/5.0"})
+                  with urllib.request.urlopen(req, timeout=30) as resp:
+                      ab = resp.read()
+                  if len(ab) > 20000:
+                      raw_adhan.write_bytes(ab)
+                      break
+              except Exception:
+                  continue
+
+          # 4. Offline Audio Surahs
+          full_audio = os.environ.get("FULL_AUDIO", "false").lower() == "true"
+          surah_list = list(range(1, 115)) if full_audio else ([1, 36, 56, 67, 68] + list(range(78, 115)))
+          audio_dir = www / "audio"
+          audio_dir.mkdir(parents=True, exist_ok=True)
+
+          def download_one(num):
+              for u in [
+                  f"https://cdn.islamic.network/quran/audio-surah/64/ar.alafasy/{num}.mp3",
+                  f"https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/{num}.mp3",
+                  f"https://server8.mp3quran.net/afs/{num:03d}.mp3"
+              ]:
+                  try:
+                      req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+                      with urllib.request.urlopen(req, timeout=45) as resp:
+                          raw = resp.read()
+                      if len(raw) > 2048:
+                          (audio_dir / f"{num:03d}.mp3").write_bytes(raw)
+                          return num
+                  except Exception:
+                      continue
+              return 0
+
+          with ThreadPoolExecutor(max_workers=8) as ex:
+              list(ex.map(download_one, surah_list))
+          PYEOF
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Signed Release APK
+        working-directory: project_src
+        run: gradle assembleRelease --no-daemon
+
+      - name: Prepare Stable APK Filename
+        working-directory: project_src
+        run: cp app/build/outputs/apk/release/Thabat-ZadAlKhair-v*.apk app/build/outputs/apk/release/Thabat-ZadAlKhair.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Thabat-ZadAlKhair-APK
+          path: project_src/app/build/outputs/apk/release/Thabat-ZadAlKhair.apk
+          if-no-files-found: error
+
+      - name: Publish Latest Direct Download Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0.${{ github.run_number }}"
+          gh release create "$TAG" project_src/app/build/outputs/apk/release/Thabat-ZadAlKhair.apk \
+            --title "ثبات | زاد الخير ($TAG)" \
+            --notes "إصدار أندرويد رسمي وموقّع — واجهة حصن المسلم، كامل الأذكار، الأوزان الشرعية، المصحف الكامل، الأذان التلقائي." \
+            --latest
+
+      - name: Publish Download Page & Zero-Warning PWA to docs/
+        run: |
+          mkdir -p docs
+          cp -r project_src/docs/* docs/
+          if [ -f project_src/app/src/main/assets/www/quran-offline.json ]; then
+            cp project_src/app/src/main/assets/www/quran-offline.json docs/quran-offline.json
+          fi
+          if [ -f project_src/app/src/main/assets/www/hisn-offline.json ]; then
+            cp project_src/app/src/main/assets/www/hisn-offline.json docs/hisn-offline.json
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/
+          git diff --staged --quiet || git commit -m "Publish landing page & zero-warning PWA"
+          git push
+          
