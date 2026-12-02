@@ -24,14 +24,23 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Auto-Select Newest Uploaded ZIP & Extract
+      -  name: Auto-Select Newest Uploaded ZIP & Extract
         run: |
-          ZIP_FILE=$(git log --diff-filter=AM --name-only --pretty=format: -- '*.zip' | grep -v '^$' | while read -r f; do [ -f "$f" ] && echo "$f" && break; done)
+          rm -rf project_src
+          mkdir -p project_src
+          ZIP_FILE=$(find . -maxdepth 3 -name "*.zip" -not -path "./.git/*" | head -n 1)
+          echo "Found ZIP: $ZIP_FILE"
           if [ -z "$ZIP_FILE" ]; then
-            ZIP_FILE=$(ls -1t *.zip 2>/dev/null | head -n 1)
+            echo "ERROR: No .zip file found in repository!"
+            ls -la
+            exit 1
           fi
-          echo "Building from newest ZIP: $ZIP_FILE"
           unzip -o "$ZIP_FILE" -d project_src
+          GRADLE_DIR=$(dirname "$(find project_src -name "settings.gradle" | head -n 1)")
+          if [ -n "$GRADLE_DIR" ] && [ "$GRADLE_DIR" != "project_src" ]; then
+            cp -r "$GRADLE_DIR"/* project_src/
+          fi
+          ls -la project_src
 
       - name: Inject Auto-Update Repo & Build Version
         env:
