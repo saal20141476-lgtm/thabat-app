@@ -24,7 +24,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      -  name: Auto-Select Newest Uploaded ZIP & Extract
+      - name: Auto-Select Newest Uploaded ZIP & Extract
         run: |
           rm -rf project_src
           mkdir -p project_src
