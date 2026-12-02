@@ -41,28 +41,13 @@ jobs:
           python3 - << 'PYEOF'
           import os
           from pathlib import Path
-          p = Path("project_src/app/src/main/assets/www/index.html")
-          if p.exists():
-              txt = p.read_text(encoding="utf-8")
-              txt = txt.replace("__THABAT_REPO__", os.environ["REPO_NAME"])
-              txt = txt.replace("__THABAT_VERSION_CODE__", os.environ["RUN_NUM"])
-              p.write_text(txt, encoding="utf-8")
+          for p in [Path("project_src/app/src/main/assets/www/index.html"), Path("project_src/docs/app.html")]:
+              if p.exists():
+                  txt = p.read_text(encoding="utf-8")
+                  txt = txt.replace("__THABAT_REPO__", os.environ["REPO_NAME"])
+                  txt = txt.replace("__THABAT_VERSION_CODE__", os.environ["RUN_NUM"])
+                  p.write_text(txt, encoding="utf-8")
           PYEOF
-          # Make each Android release installable as an in-place update by increasing versionCode.
-          if [ -f project_src/app/build.gradle ]; then
-            cat >> project_src/app/build.gradle <<EOF
-
-          // CI-managed monotonically increasing Android version code.
-          android {
-              defaultConfig {
-                  versionCode = Math.max(versionCode ?: 1, ${RUN_NUM})
-              }
-          }
-          EOF
-          else
-            echo "::error::app/build.gradle was not found; cannot safely set update version."
-            exit 1
-          fi
 
       - name: Bundle Offline Quran, Complete Hisn Al-Muslim, Adhan & Ruqyah Audio
         env:
