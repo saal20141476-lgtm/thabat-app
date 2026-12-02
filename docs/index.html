@@ -4,130 +4,521 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ثبات | زاد الخير — تحميل تطبيق الأندرويد المباشر (APK)</title>
-  <meta name="description" content="رحلة من الثبات نحو حياة مليئة بالخير. حمّل تطبيق ثبات | زاد الخير للأندرويد مباشرة مجاناً وبدون إعلانات." />
-  <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#11422c" />
+  <meta name="description" content="رحلة من الثبات نحو حياة مليئة بالخير. حمّل تطبيق ثبات | زاد الخير للأندرويد مباشرة لمتابعة الصلوات الخمس والعادات الدينية والأذكار والقرآن الكريم." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
-    :root { --em: #11422c; --em2: #17573a; --gold: #c59b43; --gold2: #a67c28; --ivory: #f8f5ee; --card: #ffffff; --muted: #4e6257; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', Tahoma, Arial, system-ui, sans-serif; background: var(--ivory); color: var(--em); line-height: 1.75; overflow-x: hidden; }
-    a { text-decoration: none; color: inherit; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
-    header { position: sticky; top: 0; z-index: 30; background: rgba(248,245,238,0.95); border-bottom: 1px solid rgba(197,155,67,0.28); backdrop-filter: blur(8px); }
-    .nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand img { width: 42px; height: 42px; border-radius: 11px; border: 1px solid rgba(197,155,67,0.45); background: #fff; }
-    .brand-t { font-size: 18px; font-weight: 900; color: var(--em); line-height: 1.2; }
-    .brand-s { font-size: 11px; color: var(--muted); font-weight: 600; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 14px; font-weight: 800; font-size: 14px; cursor: pointer; border: none; transition: transform 0.15s ease; }
-    .btn:active { transform: scale(0.98); }
-    .btn-em { background: linear-gradient(135deg, #13462f, #0c3120); color: #fff; border: 1px solid rgba(197,155,67,0.5); box-shadow: 0 8px 20px rgba(17,66,44,0.22); }
-    .btn-gold { background: linear-gradient(135deg, #d7ae56, #b8892f); color: #0c2c1d; box-shadow: 0 8px 20px rgba(197,155,67,0.25); }
-    .btn-out { background: #fff; color: var(--em); border: 1.5px solid var(--gold); }
-    .hero { padding: 34px 0 40px; text-align: center; background: radial-gradient(circle at top, #ffffff 0%, #f3ede0 80%); border-bottom: 1px solid rgba(197,155,67,0.22); }
-    .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; background: rgba(197,155,67,0.16); border: 1px solid rgba(197,155,67,0.45); color: var(--gold2); margin-bottom: 14px; }
-    .hero h1 { font-size: 36px; font-weight: 900; margin-bottom: 6px; }
-    .hero .sub { font-size: 19px; font-weight: 800; color: #29523d; margin-bottom: 12px; }
-    .hero p { max-width: 640px; margin: 0 auto 22px; font-size: 14px; color: var(--muted); }
-    .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 18px; }
-    .meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; font-size: 12px; font-weight: 700; color: var(--muted); }
-    section { padding: 34px 0; }
-    .sec-t { text-align: center; font-size: 24px; font-weight: 900; margin-bottom: 6px; }
-    .sec-s { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 22px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
-    .card { background: var(--card); border: 1px solid rgba(197,155,67,0.28); border-radius: 20px; padding: 20px; box-shadow: 0 8px 24px rgba(17,66,44,0.05); }
-    .card h3 { font-size: 15px; font-weight: 800; margin-bottom: 6px; color: var(--em); }
-    .card p { font-size: 13px; color: var(--muted); }
-    .cta { background: linear-gradient(135deg, #0f3d28, #165437 55%, #0c3120); color: #fff; border: 1.5px solid rgba(197,155,67,0.6); border-radius: 24px; padding: 26px 22px; text-align: center; box-shadow: 0 16px 40px rgba(17,66,44,0.25); }
-    .cta h2 { font-size: 24px; font-weight: 900; margin-bottom: 6px; }
-    .cta p { font-size: 13px; opacity: 0.9; margin-bottom: 18px; }
-    .dua { background: #fff; border: 1.5px solid rgba(197,155,67,0.38); border-radius: 22px; padding: 22px; text-align: center; margin-top: 22px; }
-    .dua-t { font-size: 17px; font-weight: 800; color: var(--em); margin-bottom: 10px; }
-    .dev { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--muted); border-top: 1px solid rgba(197,155,67,0.25); padding-top: 12px; margin-top: 12px; }
+    :root {
+      --emerald-deep: #11422c;
+      --emerald-mid: #17573a;
+      --emerald-soft: rgba(17, 66, 44, 0.08);
+      --gold: #c59b43;
+      --gold-dark: #a67c28;
+      --gold-soft: rgba(197, 155, 67, 0.14);
+      --ivory: #f8f5ee;
+      --ivory-deep: #efe9dc;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', system-ui, sans-serif;
+      background-color: var(--ivory);
+      color: var(--emerald-deep);
+      overflow-x: hidden;
+    }
+    .islamic-pattern {
+      background-image: radial-gradient(rgba(197, 155, 67, 0.16) 1px, transparent 1px),
+                        radial-gradient(rgba(17, 66, 44, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+    .hero-bg {
+      background:
+        radial-gradient(circle at 18% 25%, rgba(197, 155, 67, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(17, 66, 44, 0.11) 0%, transparent 48%),
+        linear-gradient(180deg, #f3ede0 0%, #f8f5ee 85%);
+    }
+    .arch-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fcfaf5 100%);
+      border: 1px solid rgba(197, 155, 67, 0.26);
+      box-shadow: 0 12px 32px rgba(17, 66, 44, 0.06);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .arch-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(17, 66, 44, 0.10);
+    }
+    .btn-emerald {
+      background: linear-gradient(135deg, #13462f 0%, #0d3322 100%);
+      color: #ffffff;
+      border: 1px solid rgba(197, 155, 67, 0.45);
+      box-shadow: 0 10px 24px rgba(17, 66, 44, 0.24);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-emerald:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-gold-outline {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--emerald-deep);
+      border: 1.5px solid var(--gold);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn-gold-outline:hover { background: #ffffff; transform: translateY(-1px); }
+    .section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .section-divider::before,
+    .section-divider::after {
+      content: '';
+      width: 68px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .phone-frame {
+      background: #141716;
+      border-radius: 38px;
+      padding: 10px;
+      box-shadow: 0 26px 60px rgba(17, 66, 44, 0.24), 0 0 0 2px rgba(197, 155, 67, 0.38);
+    }
+    .phone-screen {
+      background: var(--ivory);
+      border-radius: 30px;
+      overflow: hidden;
+      position: relative;
+    }
+    .cta-banner {
+      background:
+        radial-gradient(circle at 15% 50%, rgba(197, 155, 67, 0.22) 0%, transparent 50%),
+        linear-gradient(135deg, #0f3d28 0%, #165437 55%, #0c3120 100%);
+      border: 1.5px solid rgba(197, 155, 67, 0.58);
+      box-shadow: 0 20px 50px rgba(17, 66, 44, 0.28);
+    }
+    .serif-ar { font-family: 'Amiri', serif; }
   </style>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0c5854" />
 </head>
-<body>
-  <header>
-    <div class="wrap nav">
-      <div class="brand">
-        <img src="./icon-192.png" alt="ثبات" />
-        <div>
-          <div class="brand-t">ثبات <span style="color:var(--gold)">|</span> زاد الخير</div>
-          <div class="brand-s">الأذكار والقرآن والصلوات والعادات</div>
+<body class="islamic-pattern">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-md border-b" style="background: rgba(248, 245, 238, 0.9); border-color: rgba(197, 155, 67, 0.25);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-3 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-2.5">
+        <div class="w-11 h-11 rounded-xl p-1 flex items-center justify-center shadow-sm" style="background: #fff; border: 1px solid rgba(197,155,67,0.4);">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+  <!-- Golden Crescent -->
+  <path d="M60 11C55.5 11 52 14.4 52 18.8C52 23.2 55.5 26.6 60 26.6C62.2 26.6 64.2 25.8 65.6 24.4C64.5 24.8 63.3 25 62.1 25C57.9 25 54.6 21.8 54.6 17.8C54.6 14.8 56.5 12.2 59.3 11.2C59.5 11.1 59.8 11 60 11Z" fill="#C59B43"/>
+  <rect x="59" y="25" width="2" height="6" rx="1" fill="#C59B43"/>
+  <!-- Outer Gold Dome Arch -->
+  <path d="M60 30C47 36 37 48 37 64V76H83V64C83 48 73 36 60 30Z" fill="#C59B43"/>
+  <!-- Inner Emerald Dome -->
+  <path d="M60 35C49.5 40.5 41.5 50.5 41.5 64V74H78.5V64C78.5 50.5 70.5 40.5 60 35Z" fill="#13462F"/>
+  <!-- Subtle Dome Highlight -->
+  <path d="M58 41C51 45 46 53 46 63V70" stroke="#1E6B47" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Open Quran Book (Gold outer pages) -->
+  <path d="M22 76C34 72 48 74 60 83C72 74 86 72 98 76L94 94C82 89 70 91 60 99C50 91 38 89 26 94L22 76Z" fill="#C59B43"/>
+  <!-- Open Quran Book (Emerald inner pages) -->
+  <path d="M25 79C36 75.5 49 77.5 60 86C71 77.5 84 75.5 95 79L91.5 92C81 88 70 89.5 60 97C50 89.5 39 88 28.5 92L25 79Z" fill="#13462F"/>
+  <!-- Center Spine Accent -->
+  <path d="M60 84V98" stroke="#F8F5EE" stroke-width="2" stroke-linecap="round"/>
+</svg>
         </div>
-      </div>
-      <a href="#download" class="btn btn-em" style="padding:8px 16px;font-size:12px;">تحميل الآن</a>
+        <div class="leading-tight">
+          <div class="text-lg font-black" style="color: var(--emerald-deep);">ثبات <span style="color: var(--gold);">|</span> زاد الخير</div>
+          <div class="text-[11px] font-semibold" style="color: #5b6d62;">العادات والورد والحفظ والقضاء</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1.5 px-2 py-1.5 rounded-full" style="background: rgba(255,255,255,0.85); border: 1px solid rgba(197,155,67,0.28);">
+        <a href="#home" class="px-4 py-1.5 rounded-full text-xs font-bold text-white" style="background: var(--emerald-deep);">الرئيسية</a>
+        <a href="#features" class="px-3.5 py-1.5 rounded-full text-xs font-bold hover:bg-black/5 transition">مميزات التطبيق</a>
+        <a href="#how-it-works" class="px-3.5 py-1.5 rounded-full text-xs font-bold hover:bg-black/5 transition">طريقة التثبيت</a>
+        <a href="#screenshots" class="px-3.5 py-1.5 rounded-full text-xs font-bold hover:bg-black/5 transition">صور الواجهات</a>
+        <a href="#download" class="px-3.5 py-1.5 rounded-full text-xs font-bold hover:bg-black/5 transition">التحميل</a>
+      </nav>
+
+      <a href="#download" class="btn-emerald px-4 py-2 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        <span>تحميل APK</span>
+      </a>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="wrap">
-      <div class="pill">✦ مجاني 100% وبدون إعلانات — صدقة جارية</div>
-      <h1>ثبات <span style="color:var(--gold)">|</span> زاد الخير</h1>
-      <div class="sub">رحلة من الثبات، نحو حياة مليئة بالخير</div>
-      <p>رفيقك اليومي الشامل لمتابعة الصلوات الخمس والعادات الإيمانية بميزان الإنجاز الشرعي، وموسوعة حصن المسلم كاملة بدون نت، والمصحف الشريف الكبير (604 صفحة)، والقرآن الصوتي والرقية الشرعية والأذان التلقائي.</p>
-      <div class="btns">
-        <a id="apk-top-btn" href="#download" class="btn btn-em apk-link">⬇ تحميل تطبيق الأندرويد (APK)</a>
-        <a id="pwa-top-btn" href="./app.html" class="btn btn-out">✦ فتح وتثبيت فوري بدون تحذيرات (أندرويد وآيفون)</a>
-      </div>
-      <div class="meta">
-        <span>● بدون إعلانات</span>
-        <span>● يعمل بدون إنترنت</span>
-        <span>● تحديث تلقائي من داخل التطبيق</span>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2 class="sec-t">مميزات التطبيق</h2>
-      <p class="sec-s">كل ما تحتاجه لتنظيم يومك الإيماني في تطبيق واحد هادئ</p>
-      <div class="grid">
-        <div class="card"><h3>🕌 مواقيت الصلاة والأذان التلقائي</h3><p>مواقيت دقيقة مع أذان تلقائي في الخلفية فور دخول الوقت وتنبيه قبل الصلاة بـ 5 دقائق مع الحديث الشريف.</p></div>
-        <div class="card"><h3>📖 المصحف الكبير وحصن المسلم</h3><p>مصحف كامل (604 صفحة) بخط كبير مع العلامة، وموسوعة حصن المسلم كاملة بدون نت بعدّاد تفاعلي ومفضلة.</p></div>
-        <div class="card"><h3>🎧 القرآن الصوتي والرقية الشرعية</h3><p>استماع لـ 114 سورة مع الحفظ بدون نت، وجلسات الرقية الشرعية (الطويلة، العين، الرزق، والأطفال مع مؤقت نوم).</p></div>
-        <div class="card"><h3>📊 الميزان الشرعي للإنجاز</h3><p>توزيع دقيق لنسبة إنجازك اليومي بين الفروض والمسجد والسنن وأعمال اليوم مع المسبحة والقبلة والقضاء.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="download" style="padding-top:8px;">
-    <div class="wrap">
-      <div class="cta">
-        <h2>تحميل التطبيق الآن</h2>
-        <p>اختر نسخة الأندرويد الكاملة (APK) مع الأذان التلقائي في الخلفية، أو افتح نسخة الويب الفورية بدون أي تحذيرات.</p>
-        <div class="btns" style="margin-bottom:8px;">
-          <a id="apk-main-btn" href="#" class="btn btn-gold apk-link">⬇ تنزيل Thabat-ZadAlKhair.apk (أحدث إصدار)</a>
-          <a href="./app.html" class="btn btn-out" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.45);">فتح نسخة الويب الفورية</a>
+  <!-- Hero Section -->
+  <section id="home" class="hero-bg relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-20 border-b" style="border-color: rgba(197, 155, 67, 0.22);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <!-- Text Side -->
+      <div class="lg:col-span-7 text-center lg:text-right">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold mb-4" style="background: rgba(197, 155, 67, 0.16); border: 1px solid rgba(197, 155, 67, 0.42); color: var(--gold-dark);">
+          <span>✦</span>
+          <span>تحميل مباشر ومجاني لأجهزة أندرويد (من خارج جوجل بلاي)</span>
         </div>
-        <div style="font-size:11px;opacity:0.8;">ملاحظة: عند تنزيل APK من خارج جوجل بلاي اضغط «التنزيل على أي حال» ثم «تثبيت».</div>
-      </div>
 
-      <div class="dua">
-        <div class="dua-t">صدقة جارية عن والديّ في ميزان حسناتهما إلى يوم القيامة — اللهم اغفر لهما وارحمهما كما ربياني صغيراً</div>
-        <div class="dev">
-          <span>تطوير وبرمجة: <strong style="color:var(--em)">صخر فؤاد الحاج</strong></span>
-          <span>•</span>
-          <a href="tel:+967774774787" dir="ltr" style="color:var(--gold2)">774774787</a>
-          <span>•</span>
-          <a href="./privacy.html" style="text-decoration:underline;">سياسة الخصوصية</a>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-3" style="color: var(--emerald-deep);">
+          ثبات <span style="color: var(--gold);">|</span> زاد الخير
+        </h1>
+        <p class="text-xl sm:text-2xl font-extrabold mb-4" style="color: #29523d;">
+          رحلة من الثبات، نحو حياة مليئة بالخير
+        </p>
+        <p class="text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0 mb-7" style="color: #4a5d52;">
+          تطبيق إسلامي شامل يساعدك على بناء عادات إيمانية ثابتة، متابعة الصلوات الخمس وصلاة الجماعة، قراءة أذكار الصباح والمساء، تصفح المصحف الشريف بعلامة توقف ذكية، وتنظيم الورد والحفظ والقضاء في واجهة مريحة وبدون إعلانات.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-6">
+          <button id="install-pwa-btn" type="button" class="btn-emerald px-6 py-3.5 rounded-2xl text-sm sm:text-base font-extrabold inline-flex items-center gap-2.5 cursor-pointer">
+            <span>✦</span>
+            <span>تثبيت فوري بدون أي تحذيرات (أندرويد وآيفون)</span>
+          </button>
+          <a id="hero-apk-btn" href="#download" class="apk-download-link btn-gold-outline px-6 py-3.5 rounded-2xl text-sm sm:text-base font-extrabold inline-flex items-center gap-2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span>تحميل ملف APK (مع الأذان في الخلفية)</span>
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs font-bold" style="color: #5b6d62;">
+          <span class="inline-flex items-center gap-1.5"><span style="color: var(--gold);">●</span> مجاني 100% وبدون إعلانات</span>
+          <span class="inline-flex items-center gap-1.5"><span style="color: var(--gold);">●</span> أندرويد 6.0 فأحدث</span>
+          <span class="inline-flex items-center gap-1.5"><span style="color: var(--gold);">●</span> يعمل دون إنترنت بعد التثبيت</span>
         </div>
       </div>
+
+      <!-- Phone Mockup Side -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="phone-frame w-[270px] sm:w-[290px]">
+          <div class="phone-screen px-6 py-10 flex flex-col items-center justify-center text-center min-h-[470px]" style="background: radial-gradient(circle at top, #ffffff 0%, #f3ecde 100%);">
+            <div class="w-20 h-5 rounded-full bg-black/85 absolute top-3"></div>
+            <div class="w-28 h-28 mb-4 mt-4">
+              <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+  <!-- Golden Crescent -->
+  <path d="M60 11C55.5 11 52 14.4 52 18.8C52 23.2 55.5 26.6 60 26.6C62.2 26.6 64.2 25.8 65.6 24.4C64.5 24.8 63.3 25 62.1 25C57.9 25 54.6 21.8 54.6 17.8C54.6 14.8 56.5 12.2 59.3 11.2C59.5 11.1 59.8 11 60 11Z" fill="#C59B43"/>
+  <rect x="59" y="25" width="2" height="6" rx="1" fill="#C59B43"/>
+  <!-- Outer Gold Dome Arch -->
+  <path d="M60 30C47 36 37 48 37 64V76H83V64C83 48 73 36 60 30Z" fill="#C59B43"/>
+  <!-- Inner Emerald Dome -->
+  <path d="M60 35C49.5 40.5 41.5 50.5 41.5 64V74H78.5V64C78.5 50.5 70.5 40.5 60 35Z" fill="#13462F"/>
+  <!-- Subtle Dome Highlight -->
+  <path d="M58 41C51 45 46 53 46 63V70" stroke="#1E6B47" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Open Quran Book (Gold outer pages) -->
+  <path d="M22 76C34 72 48 74 60 83C72 74 86 72 98 76L94 94C82 89 70 91 60 99C50 91 38 89 26 94L22 76Z" fill="#C59B43"/>
+  <!-- Open Quran Book (Emerald inner pages) -->
+  <path d="M25 79C36 75.5 49 77.5 60 86C71 77.5 84 75.5 95 79L91.5 92C81 88 70 89.5 60 97C50 89.5 39 88 28.5 92L25 79Z" fill="#13462F"/>
+  <!-- Center Spine Accent -->
+  <path d="M60 84V98" stroke="#F8F5EE" stroke-width="2" stroke-linecap="round"/>
+</svg>
+            </div>
+            <div class="text-3xl font-black mb-1" style="color: var(--emerald-deep);">ثبات</div>
+            <div class="text-lg font-extrabold mb-5" style="color: var(--gold-dark);">زاد الخير</div>
+            <div class="w-full space-y-2.5 text-right">
+              <div class="px-3.5 py-2.5 rounded-xl flex items-center justify-between text-xs font-bold" style="background: #fff; border: 1px solid rgba(197,155,67,0.3);">
+                <span>الصلوات الخمس بالمسجد</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] text-white" style="background: var(--emerald-deep);">5 / 5 ✓</span>
+              </div>
+              <div class="px-3.5 py-2.5 rounded-xl flex items-center justify-between text-xs font-bold" style="background: #fff; border: 1px solid rgba(197,155,67,0.3);">
+                <span>أذكار الصباح والمساء</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px]" style="background: var(--gold-soft); color: var(--gold-dark);">مكتمل</span>
+              </div>
+              <div class="px-3.5 py-2.5 rounded-xl flex items-center justify-between text-xs font-bold" style="background: #fff; border: 1px solid rgba(197,155,67,0.3);">
+                <span>المصحف والورد اليومي</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px]" style="background: var(--emerald-soft); color: var(--emerald-deep);">604 ص</span>
+              </div>
+            </div>
+            <div class="mt-6 text-[10px] font-semibold" style="color: #7a887f;">صدقة جارية عن الوالدين</div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-16 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-10">
+      <div class="section-divider mb-2">
+        <h2 class="text-2xl sm:text-3xl font-black">مميزات التطبيق</h2>
+      </div>
+      <p class="text-sm" style="color: #5b6d62;">كل ما تحتاجه لتنظيم يومك الإيماني في مكان واحد</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="arch-card rounded-3xl p-6 text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center mb-4" style="background: var(--emerald-soft); border: 1px solid rgba(17,66,44,0.18); color: var(--emerald-deep);">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <h3 class="text-base font-extrabold mb-1.5">محتوى إيماني متكامل</h3>
+        <p class="text-xs leading-relaxed" style="color: #5b6d62;">مصحف شريف (604 صفحة) مع حفظ العلامة، وأذكار الصباح والمساء بعدّاد تفاعلي، ومسبحة إلكترونية وبوصلة قبلة.</p>
+      </div>
+
+      <div class="arch-card rounded-3xl p-6 text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center mb-4" style="background: var(--gold-soft); border: 1px solid rgba(197,155,67,0.35); color: var(--gold-dark);">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+        </div>
+        <h3 class="text-base font-extrabold mb-1.5">تنظيم العادات والصلوات</h3>
+        <p class="text-xs leading-relaxed" style="color: #5b6d62;">متابعة الصلوات الخمس مع عمود خاص للصلاة بالمسجد والسنن الرواتب، بالإضافة لخطط الورد والحفظ والقضاء.</p>
+      </div>
+
+      <div class="arch-card rounded-3xl p-6 text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center mb-4" style="background: var(--gold-soft); border: 1px solid rgba(197,155,67,0.35); color: var(--gold-dark);">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+        </div>
+        <h3 class="text-base font-extrabold mb-1.5">متابعة التقدم وحصاد الأسبوع</h3>
+        <p class="text-xs leading-relaxed" style="color: #5b6d62;">قياس يومي وأسبوعي لنسبة التزامك وسلسلة أيام الثبات، مع بطاقة تحفيز ذكية ونسخ احتياطي لبياناتك.</p>
+      </div>
+
+      <div class="arch-card rounded-3xl p-6 text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center mb-4" style="background: var(--emerald-soft); border: 1px solid rgba(17,66,44,0.18); color: var(--emerald-deep);">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        </div>
+        <h3 class="text-base font-extrabold mb-1.5">تنبيهات ذكية في الخلفية</h3>
+        <p class="text-xs leading-relaxed" style="color: #5b6d62;">إشعارات أندرويد أصلية قبل الصلاة بـ 5 دقائق مع الحديث الشريف، ووقت الأذان، وتذكير دوري بالأذكار.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works & Install Outside Play Store -->
+  <section id="how-it-works" class="py-12 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="rounded-[30px] p-6 sm:p-10 relative overflow-hidden" style="background: linear-gradient(135deg, #ffffff 0%, #f3ede0 100%); border: 1.5px solid rgba(197, 155, 67, 0.35); box-shadow: 0 16px 40px rgba(17, 66, 44, 0.08);">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black">طريقة التحميل والتثبيت</h2>
+          <p class="text-xs sm:text-sm mt-1" style="color: #5b6d62;">التثبيت المباشر من خارج متجر جوجل بلاي في 4 خطوات سهلة وآمنة</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold self-start" style="background: var(--emerald-soft); color: var(--emerald-deep);">
+          ✓ ملف APK رسمي وموقّع
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl p-5 bg-white text-center relative" style="border: 1px solid rgba(197,155,67,0.28);">
+          <div class="w-9 h-9 mx-auto -mt-8 mb-3 rounded-full flex items-center justify-center text-sm font-black text-white shadow" style="background: var(--gold);">1</div>
+          <div class="font-extrabold text-sm mb-1.5">تحميل ملف التطبيق</div>
+          <p class="text-xs leading-relaxed" style="color: #5b6d62;">اضغط على زر «تحميل التطبيق الآن» لتنزيل ملف <code class="font-bold">Thabat-ZadAlKhair.apk</code> مباشرة.</p>
+        </div>
+
+        <div class="rounded-2xl p-5 bg-white text-center relative" style="border: 1px solid rgba(197,155,67,0.28);">
+          <div class="w-9 h-9 mx-auto -mt-8 mb-3 rounded-full flex items-center justify-center text-sm font-black text-white shadow" style="background: var(--gold);">2</div>
+          <div class="font-extrabold text-sm mb-1.5">السماح بالتثبيت</div>
+          <p class="text-xs leading-relaxed" style="color: #5b6d62;">افتح الملف من التنزيلات؛ وإذا طلب الجوال الإذن اختر «الإعدادات ← السماح من هذا المصدر» ثم «تثبيت».</p>
+        </div>
+
+        <div class="rounded-2xl p-5 bg-white text-center relative" style="border: 1px solid rgba(197,155,67,0.28);">
+          <div class="w-9 h-9 mx-auto -mt-8 mb-3 rounded-full flex items-center justify-center text-sm font-black text-white shadow" style="background: var(--gold);">3</div>
+          <div class="font-extrabold text-sm mb-1.5">إعداد مدينتك وعاداتك</div>
+          <p class="text-xs leading-relaxed" style="color: #5b6d62;">سجّل اسمك ومدينتك لضبط مواقيت الصلاة والأذان تلقائياً واختيار عاداتك اليومية.</p>
+        </div>
+
+        <div class="rounded-2xl p-5 bg-white text-center relative" style="border: 1px solid rgba(197,155,67,0.28);">
+          <div class="w-9 h-9 mx-auto -mt-8 mb-3 rounded-full flex items-center justify-center text-sm font-black text-white shadow" style="background: var(--gold);">4</div>
+          <div class="font-extrabold text-sm mb-1.5">متابعة تقدمك وثباتك</div>
+          <p class="text-xs leading-relaxed" style="color: #5b6d62;">استمر على الخير يومياً وتابع تطورك عبر حصاد الأسبوع والتنبيهات الذكية.</p>
+        </div>
+      </div>
+
+      <div class="mt-6 p-4 rounded-2xl flex items-start gap-3 text-xs leading-relaxed" style="background: rgba(17, 66, 44, 0.06); border-right: 4px solid var(--emerald-deep); color: #2b4437;">
+        <span class="text-base font-black">ℹ</span>
+        <div>
+          <strong>ملاحظة حول التثبيت من خارج جوجل بلاي:</strong> عند ظهور رسالة تنبيه قياسية من أندرويد مثل «قد يكون الملف ضاراً» أو «التثبيت من مصدر غير معروف»، فهي رسالة تلقائية لأي تطبيق يُحمّل خارج المتجر؛ اضغط <strong>التنزيل على أي حال</strong> ثم <strong>تثبيت</strong>. التطبيق موقّع بمفتاح ثابت لضمان وصول التحديثات المستقبلية بسلاسة دون فقدان بياناتك.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- App Screens Showcase -->
+  <section id="screenshots" class="py-14 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-10">
+      <div class="section-divider mb-2">
+        <h2 class="text-2xl sm:text-3xl font-black">صور الواجهات</h2>
+      </div>
+      <p class="text-sm" style="color: #5b6d62;">تصميم هادئ ومريح للعين بهوية إسلامية متناسقة (مع دعم الوضع الليلي)</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-7 items-center justify-items-center">
+      <!-- Screen 1: Habits -->
+      <div class="phone-frame w-[250px]">
+        <div class="phone-screen p-3.5 min-h-[410px]" style="background: #f8f5ee;">
+          <div class="rounded-xl px-3 py-2 text-center text-xs font-extrabold text-white mb-3" style="background: var(--emerald-deep);">العادات والصلوات</div>
+          <div class="space-y-2">
+            <div class="p-2.5 rounded-xl bg-white flex items-center justify-between text-[11px] font-bold" style="border: 1px solid rgba(197,155,67,0.3);">
+              <span>صلاة الفجر بالمسجد</span><span style="color: var(--emerald-deep);">✓</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white flex items-center justify-between text-[11px] font-bold" style="border: 1px solid rgba(197,155,67,0.3);">
+              <span>أذكار الصباح</span><span style="color: var(--emerald-deep);">✓</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white flex items-center justify-between text-[11px] font-bold" style="border: 1px solid rgba(197,155,67,0.3);">
+              <span>ورد القرآن اليومي</span><span style="color: var(--emerald-deep);">✓</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white flex items-center justify-between text-[11px] font-bold" style="border: 1px solid rgba(197,155,67,0.3);">
+              <span>صلاة الضحى</span><span style="color: var(--gold);">○</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white flex items-center justify-between text-[11px] font-bold" style="border: 1px solid rgba(197,155,67,0.3);">
+              <span>قراءة سورة الملك</span><span style="color: var(--gold);">○</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screen 2: Home (Center Elevated) -->
+      <div class="phone-frame w-[268px] md:-mt-4">
+        <div class="phone-screen p-3.5 min-h-[440px]" style="background: #f8f5ee;">
+          <div class="rounded-2xl p-4 text-white mb-3 text-center" style="background: linear-gradient(135deg, #13462f 0%, #1c6242 100%); border: 1px solid rgba(197,155,67,0.5);">
+            <div class="text-[11px] opacity-85">الصلاة القادمة • العصر</div>
+            <div class="text-2xl font-black mt-1 tracking-wider" style="color: #f3d58d;">01:24:10</div>
+            <div class="text-[10px] mt-1 opacity-90">«من صلى البردين دخل الجنة»</div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 mb-3">
+            <div class="p-3 rounded-2xl bg-white text-center" style="border: 1px solid rgba(197,155,67,0.32);">
+              <div class="text-lg font-black" style="color: var(--emerald-deep);">📖</div>
+              <div class="text-xs font-extrabold mt-1">المصحف الشريف</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-white text-center" style="border: 1px solid rgba(197,155,67,0.32);">
+              <div class="text-lg font-black" style="color: var(--gold-dark);">📿</div>
+              <div class="text-xs font-extrabold mt-1">الأذكار والمسبحة</div>
+            </div>
+          </div>
+          <div class="p-3 rounded-2xl bg-white" style="border: 1px solid rgba(197,155,67,0.32);">
+            <div class="flex items-center justify-between text-xs font-extrabold mb-1.5">
+              <span>إنجاز اليوم</span>
+              <span style="color: var(--emerald-deep);">85%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full overflow-hidden" style="background: #efe9dc;">
+              <div class="h-full rounded-full" style="width: 85%; background: linear-gradient(90deg, #13462f, #c59b43);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screen 3: Progress -->
+      <div class="phone-frame w-[250px]">
+        <div class="phone-screen p-3.5 min-h-[410px]" style="background: #f8f5ee;">
+          <div class="rounded-xl px-3 py-2 text-center text-xs font-extrabold text-white mb-3" style="background: var(--emerald-deep);">حصاد الأسبوع والتقدم</div>
+          <div class="p-3 rounded-2xl bg-white mb-3" style="border: 1px solid rgba(197,155,67,0.3);">
+            <div class="grid grid-cols-7 gap-1.5 items-end h-28 pt-2">
+              <div class="rounded-t-md" style="height: 45%; background: #c59b43;"></div>
+              <div class="rounded-t-md" style="height: 60%; background: #c59b43;"></div>
+              <div class="rounded-t-md" style="height: 75%; background: #17573a;"></div>
+              <div class="rounded-t-md" style="height: 70%; background: #17573a;"></div>
+              <div class="rounded-t-md" style="height: 85%; background: #13462f;"></div>
+              <div class="rounded-t-md" style="height: 92%; background: #13462f;"></div>
+              <div class="rounded-t-md" style="height: 100%; background: #11422c;"></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-center">
+            <div class="p-2.5 rounded-xl bg-white" style="border: 1px solid rgba(197,155,67,0.3);">
+              <div class="text-base font-black" style="color: var(--gold-dark);">14 يوم</div>
+              <div class="text-[10px]" style="color: #5b6d62;">سلسلة الثبات</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white" style="border: 1px solid rgba(197,155,67,0.3);">
+              <div class="text-base font-black" style="color: var(--emerald-deep);">32 / 35</div>
+              <div class="text-[10px]" style="color: #5b6d62;">صلاة بالمسجد</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Download CTA Banner -->
+  <section id="download" class="py-10 max-w-5xl mx-auto px-4 sm:px-6">
+    <div class="cta-banner rounded-[28px] p-6 sm:p-9 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-4 text-center md:text-right flex-col sm:flex-row">
+        <div class="w-16 h-16 rounded-2xl p-1.5 bg-white/95 shrink-0 shadow-lg">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+  <!-- Golden Crescent -->
+  <path d="M60 11C55.5 11 52 14.4 52 18.8C52 23.2 55.5 26.6 60 26.6C62.2 26.6 64.2 25.8 65.6 24.4C64.5 24.8 63.3 25 62.1 25C57.9 25 54.6 21.8 54.6 17.8C54.6 14.8 56.5 12.2 59.3 11.2C59.5 11.1 59.8 11 60 11Z" fill="#C59B43"/>
+  <rect x="59" y="25" width="2" height="6" rx="1" fill="#C59B43"/>
+  <!-- Outer Gold Dome Arch -->
+  <path d="M60 30C47 36 37 48 37 64V76H83V64C83 48 73 36 60 30Z" fill="#C59B43"/>
+  <!-- Inner Emerald Dome -->
+  <path d="M60 35C49.5 40.5 41.5 50.5 41.5 64V74H78.5V64C78.5 50.5 70.5 40.5 60 35Z" fill="#13462F"/>
+  <!-- Subtle Dome Highlight -->
+  <path d="M58 41C51 45 46 53 46 63V70" stroke="#1E6B47" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Open Quran Book (Gold outer pages) -->
+  <path d="M22 76C34 72 48 74 60 83C72 74 86 72 98 76L94 94C82 89 70 91 60 99C50 91 38 89 26 94L22 76Z" fill="#C59B43"/>
+  <!-- Open Quran Book (Emerald inner pages) -->
+  <path d="M25 79C36 75.5 49 77.5 60 86C71 77.5 84 75.5 95 79L91.5 92C81 88 70 89.5 60 97C50 89.5 39 88 28.5 92L25 79Z" fill="#13462F"/>
+  <!-- Center Spine Accent -->
+  <path d="M60 84V98" stroke="#F8F5EE" stroke-width="2" stroke-linecap="round"/>
+</svg>
+        </div>
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black">تحميل التطبيق الآن</h2>
+          <p class="text-xs sm:text-sm mt-1 text-white/85">متاح لأجهزة أندرويد • تحميل مباشر لملف APK الرسمي بدون إعلانات</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center gap-2 shrink-0 w-full md:w-auto">
+        <a id="main-apk-btn" href="https://github.com/OWNER/REPO/releases/latest/download/Thabat-ZadAlKhair.apk" class="apk-download-link w-full md:w-auto px-8 py-4 rounded-2xl font-black text-sm sm:text-base inline-flex items-center justify-center gap-2.5 shadow-xl transition hover:scale-[1.02]" style="background: linear-gradient(135deg, #d7ae56 0%, #b8892f 100%); color: #0c2c1d;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <span>تنزيل Thabat-ZadAlKhair.apk</span>
+        </a>
+        <span id="apk-source-hint" class="text-[11px] text-white/75">أحدث إصدار موقّع للأندرويد</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer: Sadaqah Jariyah & Developer Credit -->
+  <footer class="pt-6 pb-12 max-w-5xl mx-auto px-4 sm:px-6 text-center">
+    <div class="rounded-3xl p-6 bg-white/90" style="border: 1px solid rgba(197, 155, 67, 0.3);">
+      <p class="serif-ar text-lg font-bold mb-2" style="color: var(--emerald-deep);">
+        صدقة جارية عن والديّ في ميزان حسناتهما إلى يوم القيامة — اللهم اغفر لهما وارحمهما كما ربياني صغيراً
+      </p>
+      <div class="my-4 h-px w-40 mx-auto" style="background: linear-gradient(90deg, transparent, var(--gold), transparent);"></div>
+      <div class="flex flex-wrap items-center justify-center gap-3 text-xs font-bold" style="color: #4a5d52;">
+        <span>تطوير وبرمجة: <strong style="color: var(--emerald-deep);">صخر فؤاد الحاج</strong></span>
+        <span style="color: var(--gold);">•</span>
+        <a href="tel:774774787" dir="ltr" class="hover:underline" style="color: var(--gold-dark);">774774787</a>
+        <a href="https://wa.me/967774774787" target="_blank" rel="noopener" class="px-3 py-1 rounded-full text-[11px] font-extrabold text-white" style="background: var(--emerald-deep);">تواصل واتساب</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
+    // Auto-detect GitHub Pages URL and point download buttons to the latest GitHub Release APK automatically
     (function () {
       var host = window.location.hostname || '';
-      var parts = (window.location.pathname || '').split('/').filter(Boolean);
-      var owner = host.endsWith('.github.io') ? host.replace('.github.io', '') : 'saal20141476-lgtm';
-      var repo = parts.length >= 1 ? parts[0] : 'thabat-app';
-      var url = 'https://github.com/' + owner + '/' + repo + '/releases/latest/download/Thabat-ZadAlKhair.apk';
-      document.querySelectorAll('.apk-link').forEach(function (el) { el.setAttribute('href', url); });
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      var pathParts = (window.location.pathname || '').split('/').filter(Boolean);
+      var apkUrl = '';
+      if (host.endsWith('.github.io') && pathParts.length >= 1) {
+        var owner = host.replace('.github.io', '');
+        var repo = pathParts[0];
+        apkUrl = 'https://github.com/' + owner + '/' + repo + '/releases/latest/download/Thabat-ZadAlKhair.apk';
+      }
+      if (apkUrl) {
+        document.querySelectorAll('.apk-download-link').forEach(function (a) {
+          a.setAttribute('href', apkUrl);
+        });
+        var hint = document.getElementById('apk-source-hint');
+        if (hint) hint.textContent = 'رابط تحميل مباشر ومحدّث تلقائياً من GitHub Releases';
       }
     })();
   </script>
+
+  <script>
+    (function () {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      }
+      var deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+      });
+      var btn = document.getElementById('install-pwa-btn');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
+          } else {
+            window.location.href = './app.html';
+          }
+        });
+      }
+    })();
+  </script>
+
 </body>
 </html>
