@@ -155,7 +155,16 @@ jobs:
 
       - name: Build Signed Release APK
         working-directory: project_src
-        run: gradle assembleRelease --no-daemon
+        run: |
+          python3 - << 'PYEOF'
+          from pathlib import Path
+          p = Path("app/build.gradle")
+          txt = p.read_text(encoding="utf-8")
+          if "kotlin-bom" not in txt:
+              txt = txt.replace("dependencies {", 'dependencies {\n    implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.22"))', 1)
+              p.write_text(txt, encoding="utf-8")
+          PYEOF
+          gradle assembleRelease --no-daemon
 
       - name: Prepare and Verify Signed APK
         working-directory: project_src
