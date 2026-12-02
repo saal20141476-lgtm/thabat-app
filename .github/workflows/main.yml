@@ -163,6 +163,9 @@ jobs:
           if "kotlin-bom" not in txt:
               txt = txt.replace("dependencies {", 'dependencies {\n    implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.22"))', 1)
               p.write_text(txt, encoding="utf-8")
+          br = Path("app/src/main/java/com/thabat/zadalkhair/BootReceiver.java")
+          if br.exists():
+              br.write_text(br.read_text(encoding="utf-8").replace("Intent.ACTION_TIME_SET", "Intent.ACTION_TIME_CHANGED"), encoding="utf-8")
           PYEOF
           gradle assembleRelease --no-daemon
 
